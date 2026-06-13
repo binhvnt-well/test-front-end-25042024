@@ -1,7 +1,7 @@
 import axios, { AxiosRequestConfig } from 'axios';
 
 export const createAxios = (options: AxiosRequestConfig = {}) => {
-  axios.create({
+  const instance = axios.create({
     baseURL: process.env.API_URL,
     timeout: 30000,
     headers: {
@@ -11,10 +11,10 @@ export const createAxios = (options: AxiosRequestConfig = {}) => {
     ...options,
   });
 
-  axios.interceptors.response.use(
+  instance.interceptors.response.use(
     (res) => res,
     (error) => Promise.reject(error),
   );
-  return axios;
+  return instance;
 };
 export default createAxios;

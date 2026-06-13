@@ -11,7 +11,7 @@ export const queryDataSlice = createSlice({
   name: 'posts',
   initialState: initialCommonState,
   reducers: {
-    storePosts: (state: PostState, action: PayloadAction<Posts>) => {
+    storePosts: (state: PostState, action: PayloadAction<Posts[]>) => {
       state.posts = action.payload;
     },
   },
