@@ -1,3 +1,15 @@
+const securityHeaders = [
+  { key: 'X-DNS-Prefetch-Control', value: 'on' },
+  { key: 'X-XSS-Protection', value: '1; mode=block' },
+  { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+  { key: 'X-Content-Type-Options', value: 'nosniff' },
+  { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+  {
+    key: 'Permissions-Policy',
+    value: 'camera=(), microphone=(), geolocation=()',
+  },
+];
+
 module.exports = () => {
   const localeSubpaths = {};
 
@@ -35,9 +47,7 @@ module.exports = () => {
     ROOT_URL: process.env.ROOT_URL,
     API_URL: process.env.API_URL,
     APP_ID: process.env.APP_ID,
-    APP_SECRET: process.env.APP_SECRET,
     SENTRY_DSN: process.env.SENTRY_DSN,
-    RECAPTCHA_KEY: process.env.RECAPTCHA_KEY,
     SHOW_LANGUAGE_SWITCH: process.env.SHOW_LANGUAGE_SWITCH,
   };
 
@@ -50,7 +60,20 @@ module.exports = () => {
     swcMinify: true,
     images: {
       disableStaticImages: true,
-      unoptimized: true,
+      remotePatterns: [
+        {
+          protocol: 'https',
+          hostname: 'bootdey.com',
+        },
+      ],
+    },
+    async headers() {
+      return [
+        {
+          source: '/(.*)',
+          headers: securityHeaders,
+        },
+      ];
     },
   };
 };

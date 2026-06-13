@@ -41,13 +41,17 @@ const transformResponse = (response: AxiosResponse) => {
   }
   return response;
 };
+type RetryableConfig = AxiosRequestConfig & { __isRetryRequest?: boolean };
+type ApiError = { response?: { status: number }; status?: number; config: RetryableConfig };
+
 /* eslint-disable no-underscore-dangle, no-param-reassign */
-const handleError = async (error: any, axiosInstance: AxiosInstance) => {
-  const status = error.response?.status || error.status;
+const handleError = async (error: unknown, axiosInstance: AxiosInstance) => {
+  const axiosError = error as ApiError;
+  const status = axiosError.response?.status || axiosError.status;
   switch (status) {
     case 401:
       try {
-        if (error.config.__isRetryRequest) {
+        if (axiosError.config.__isRetryRequest) {
           refreshAccessTokenRequest = null;
           Router.push(ROUTER.Login);
           return Promise.reject(error);
@@ -55,8 +59,8 @@ const handleError = async (error: any, axiosInstance: AxiosInstance) => {
         refreshAccessTokenRequest = refreshAccessTokenRequest || refreshAccessToken();
         await refreshAccessTokenRequest;
         refreshAccessTokenRequest = null;
-        error.config.__isRetryRequest = true;
-        return axiosInstance.request(error.config);
+        axiosError.config.__isRetryRequest = true;
+        return axiosInstance.request(axiosError.config);
       } catch (err) {
         return Promise.reject(error);
       }

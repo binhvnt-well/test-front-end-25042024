@@ -1,11 +1,15 @@
-import queryString from 'query-string';
+import queryString, { StringifyOptions } from 'query-string';
+
+type StringifyParamsInput = {
+  params: Record<string, unknown>;
+  option?: Partial<StringifyOptions>;
+};
 
 function camelToSnake(value: string) {
   return value.replace(/[\w]([A-Z])/g, (m) => `${m[0]}_${m[1]}`).toLowerCase();
 }
 
-const stringifyParams = (data: any) => {
-  const { params, option } = data;
+const stringifyParams = ({ params, option }: StringifyParamsInput) => {
   return queryString.stringify(params, {
     arrayFormat: 'comma',
     encode: false,

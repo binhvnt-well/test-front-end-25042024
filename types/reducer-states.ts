@@ -23,6 +23,6 @@ type CommonState = {
 };
 
 type PostState = {
-  posts?: Posts
-}
+  posts?: Posts[];
+};
 export type { AuthState, CommonState, TokenState, PostState };

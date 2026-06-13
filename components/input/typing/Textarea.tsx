@@ -28,11 +28,9 @@ const Textarea = <TFieldValues extends Record<string, unknown>>({
 }: TextareaProps<TFieldValues>) => {
   const handleChangeValue = (event: InputTextType, formOnChange: (event: InputTextType) => void) => {
     const data = event.target.value.replace(SPECIAL_CHARACTER, '').substring(0, maxLength || MAX_LENGTH);
+    event.target.style.height = 'auto';
+    event.target.style.height = `${event.target.scrollHeight}px`;
     const eventAfter = { ...event, target: { ...event.target, value: data } };
-    const eventUpdated = event;
-    eventUpdated.target.value = data;
-    eventUpdated.target.style.height = 'auto';
-    eventUpdated.target.style.height = `${event.target.scrollHeight}px`;
     onChange?.(eventAfter);
     formOnChange(eventAfter);
   };
